@@ -6,8 +6,6 @@
 #define IDR_MAINFRAME                   128
 #define IDC_STATIC                      -1
 #define BINARY                          256
-#define IDS_LOGO_PNG                    1001
-#define IDS_BINDING_HTML                1002
 
 // Next default values for new objects
 // 

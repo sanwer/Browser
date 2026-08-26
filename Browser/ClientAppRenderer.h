@@ -61,8 +61,6 @@ namespace Browser
 		ClientAppRenderer();
 
 	private:
-		static void CreateDelegates(DelegateSet& delegates);
-
 		// CefApp methods.
 		CefRefPtr<CefRenderProcessHandler> GetRenderProcessHandler() override{return this;}
 
@@ -95,11 +93,6 @@ namespace Browser
 		IMPLEMENT_REFCOUNTING(ClientAppRenderer);
 		DISALLOW_COPY_AND_ASSIGN(ClientAppRenderer);
 	};
-
-	namespace Renderer
-	{
-		void CreateDelegates(ClientAppRenderer::DelegateSet& delegates);
-	}
 }
 
 #endif

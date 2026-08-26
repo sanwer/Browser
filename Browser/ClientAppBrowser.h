@@ -33,11 +33,7 @@ namespace Browser
 		// CefApp methods.
 		void OnBeforeCommandLineProcessing(const CefString& process_type, CefRefPtr<CefCommandLine> command_line) override;
 		void OnRegisterCustomSchemes(
-#if CHROME_VERSION_BUILD >= 2924
 			CefRawPtr<CefSchemeRegistrar> registrar
-#else
-			CefRefPtr<CefSchemeRegistrar> registrar
-#endif
 			) override;
 		CefRefPtr<CefBrowserProcessHandler> GetBrowserProcessHandler() override{return this;}
 

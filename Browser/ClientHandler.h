@@ -104,9 +104,7 @@ namespace Browser
 			bool fullscreen) override;
 		bool OnConsoleMessage(
 			CefRefPtr<CefBrowser> browser,
-#if CHROME_VERSION_BUILD >= 3239
 			cef_log_severity_t level,
-#endif
 			const CefString& message,
 			const CefString& source,
 			int line) override;
@@ -178,10 +176,8 @@ namespace Browser
 			bool canGoForward) override;
 		void OnLoadStart(
 			CefRefPtr<CefBrowser> browser,
-			CefRefPtr<CefFrame> frame
-#if CHROME_VERSION_BUILD >= 2743
-			,TransitionType transition_type
-#endif
+			CefRefPtr<CefFrame> frame,
+			TransitionType transition_type
 			) override;
 		void OnLoadEnd(
 			CefRefPtr<CefBrowser> browser,

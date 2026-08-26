@@ -5,7 +5,6 @@
 #include <memory>
 #include "include/cef_command_line.h"
 #include "BrowserDlg.h"
-#include "TempWindow.h"
 
 namespace Browser
 {
@@ -55,9 +54,6 @@ namespace Browser
 		// Existing root windows. Only accessed on the main thread.
 		typedef std::set<scoped_refptr<BrowserDlg> > BrowserDlgSet;
 		BrowserDlgSet m_BrowserDlgSet;
-
-		// Singleton window used as the temporary parent for popup browsers.
-		TempWindow m_TempWindow;
 
 		CefRefPtr<CefRequestContext> m_SharedRequestContext;
 

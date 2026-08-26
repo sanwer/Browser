@@ -20,7 +20,6 @@ namespace Browser
 			virtual ~Delegate() {}
 		};
 		BrowserDlg();
-		~BrowserDlg();
 
 	public:
 		LPCTSTR GetWindowClassName() const;
@@ -83,6 +82,10 @@ namespace Browser
 		void LoadURL(const CefString& url);
 
 	private:
+		friend struct DeleteOnMainThread;
+		friend class base::RefCountedThreadSafe<BrowserDlg, DeleteOnMainThread>;
+		virtual ~BrowserDlg();
+
 		void CreateBrowserWindow(const CefString& startup_url);
 		void CreateBrowserDlg(const CefBrowserSettings& settings);
 		void HandleTabClose(const DuiLib::CDuiString& sCtrlName);

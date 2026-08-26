@@ -12,11 +12,7 @@ namespace Browser
 	public:
 		ClientApp(){};
 
-#if CHROME_VERSION_BUILD >= 2924
 		class Delegate : public virtual CefBaseRefCounted
-#else
-		class Delegate : public virtual CefBase
-#endif
 		{};
 
 		static bool IsBrowser(CefRefPtr<CefCommandLine> command_line){

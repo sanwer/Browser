@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include <memory>
+#include "include/base/cef_logging.h"
 #include "include/cef_command_line.h"
 #include "include/cef_sandbox_win.h"
 #include "ClientAppBrowser.h"
@@ -18,6 +19,9 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
 	LPTSTR    lpCmdLine,
 	int       nCmdShow)
 {
+	// Enable early logging support (required before CEF is used).
+	cef::logging::ScopedEarlySupport scoped_logging({});
+
 	int result = 0;
 	HRESULT Hr = ::CoInitialize(NULL);
 	if(FAILED(Hr)) return 0;
@@ -29,16 +33,20 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
 
 	CefMainArgs main_args(hInstance);
 	CefSettings settings;
-	void* sandbox_info = NULL;
+	void* sandbox_info = nullptr;
 #ifdef CEF_USE_SANDBOX
 	CefScopedSandboxInfo scoped_sandbox;
 	sandbox_info = scoped_sandbox.sandbox_info();
 #else
 	settings.no_sandbox = true;
 #endif
+
 	// Parse command-line arguments.
 	CefRefPtr<CefCommandLine> command_line = CefCommandLine::CreateCommandLine();
 	command_line->InitFromString(::GetCommandLineW());
+#ifdef _DEBUG
+	OutputDebugStringW(::GetCommandLineW());
+#endif
 
 	CefRefPtr<CefApp> app;
 	if (ClientApp::IsBrowser(command_line))
@@ -48,6 +56,7 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
 	else
 		app = new ClientAppOther();
 
+	// Execute the secondary process, if any.
 	int exit_code = CefExecuteProcess(main_args, app, sandbox_info);
 	if (exit_code >= 0)
 		return exit_code;
@@ -60,22 +69,19 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
 
 	WCHAR szBuffer[MAX_PATH];
 	::ZeroMemory(&szBuffer, sizeof(szBuffer));
-	GetTempPathW(MAX_PATH,szBuffer);
+	GetTempPathW(MAX_PATH, szBuffer);
 	std::wstring sBuffer = szBuffer;
 	sBuffer += L"Browser";
 	CefString(&settings.cache_path).FromWString(sBuffer);
-
-	//settings.command_line_args_disabled = true;
 
 	CefString(&settings.locale).FromASCII("zh-CN");
 
 #ifndef _DEBUG
 	settings.log_severity = LOGSEVERITY_DISABLE;
 #endif
-	//settings.multi_threaded_message_loop = true;
 
 	CefRect rect = CefRect();
-	std::string url,width,height;
+	std::string url, width, height;
 	url = command_line->GetSwitchValue(Switches::kUrl);
 	width = command_line->GetSwitchValue("width");
 	height = command_line->GetSwitchValue("height");
@@ -101,20 +107,23 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
 	// Create the first window.
 	CefRefPtr<BrowserDlg> pDlg = context->GetBrowserDlgManager()->CreateBrowserDlg(
 		NULL,
-		true,
-		rect,
-		url);
+		true,		// Show controls.
+		rect,		// Use default system size.
+		url);		// Use default URL.
 
-	if(pDlg.get()) {
+	if (pDlg.get()) {
 		pDlg->CenterWindow();
 	}
 
 	CefRunMessageLoop();
 
-	DuiLib::CPaintManagerUI::Term();
-
 	// Shut down CEF.
 	context->Shutdown();
+
+	// Release objects
+	context.reset();
+
+	DuiLib::CPaintManagerUI::Term();
 
 	::CoUninitialize();
 	return result;

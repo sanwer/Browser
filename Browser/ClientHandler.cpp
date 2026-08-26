@@ -12,7 +12,6 @@
 #include "include/cef_command_line.h"
 #include "include/wrapper/cef_closure_task.h"
 #include "MainContext.h"
-#include "ResourceUtil.h"
 #include "BrowserDlgManager.h"
 #include "ClientRunner.h"
 #include "ClientSwitches.h"
@@ -26,8 +25,9 @@ namespace Browser
 			CLIENT_ID_REFRESH = MENU_ID_USER_FIRST,
 			CLIENT_ID_SHOW_DEVTOOLS,
 			CLIENT_ID_CLOSE_DEVTOOLS,
-			CLIENT_ID_LOGO,
-			CLIENT_ID_BINDING,
+			CLIENT_ID_NEW_TAB = 50100,
+			CLIENT_ID_NEW_WINDOW = 50101, 
+			CLIENT_ID_NEW_PRIVACY = 50102,
 		};
 
 		std::string GetTimeString(const CefTime& value)
@@ -129,7 +129,6 @@ namespace Browser
 		DCHECK(!m_sConsoleLogFile.empty());
 
 		m_ResourceManager = new CefResourceManager();
-		ClientRunner::SetupResourceManager(m_ResourceManager);
 
 		// Read command line settings.
 		CefRefPtr<CefCommandLine> command_line = CefCommandLine::GetGlobalCommandLine();
@@ -182,8 +181,6 @@ namespace Browser
 		model->AddItem(CLIENT_ID_REFRESH, CefString(L"Refresh(&R)"));
 		model->AddItem(CLIENT_ID_SHOW_DEVTOOLS, CefString(L"Show DevTools"));
 		model->AddItem(CLIENT_ID_CLOSE_DEVTOOLS, CefString(L"Close DevTools"));
-		model->AddItem(CLIENT_ID_LOGO, CefString(L"Show Logo"));
-		model->AddItem(CLIENT_ID_BINDING, CefString(L"JavaScript Binding"));
 	}
 
 	bool ClientHandler::OnContextMenuCommand(
@@ -194,22 +191,38 @@ namespace Browser
 		EventFlags event_flags)
 	{
 		CEF_REQUIRE_UI_THREAD();
+
+#ifdef _DEBUG
+		wchar_t buffer[256];
+		wsprintfW(buffer, L"OnContextMenuCommand: command_id=%d\n", command_id);
+		OutputDebugStringW(buffer);
+#endif
+
 		switch (command_id)
 		{
 		case CLIENT_ID_REFRESH:
 			browser->Reload();
 			return true;
+		case CLIENT_ID_NEW_WINDOW:
+		{
+			CefString link_url = params->GetLinkUrl();
+			if (!link_url.empty()) {
+				CefRefPtr<BrowserDlg> new_dlg = MainContext::Get()->GetBrowserDlgManager()->CreateBrowserDlg(
+					NULL,
+					true,
+					CefRect(),
+					link_url);
+				if (new_dlg.get()) {
+					new_dlg->CenterWindow();
+				}
+			}
+			return true;
+		}
 		case CLIENT_ID_SHOW_DEVTOOLS:
 			ShowDevTools(browser, CefPoint());
 			return true;
 		case CLIENT_ID_CLOSE_DEVTOOLS:
 			CloseDevTools(browser);
-			return true;
-		case CLIENT_ID_LOGO:
-			frame->LoadURL("http://tests/logo.png");
-			return true;
-		case CLIENT_ID_BINDING:
-			frame->LoadURL("http://tests/binding.html");
 			return true;
 		default:
 			return false;
@@ -245,9 +258,7 @@ namespace Browser
 
 	bool ClientHandler::OnConsoleMessage(
 		CefRefPtr<CefBrowser> browser,
-#if CHROME_VERSION_BUILD >= 3239
 		cef_log_severity_t level,
-#endif
 		const CefString& message,
 		const CefString& source,
 		int line)
@@ -367,7 +378,7 @@ namespace Browser
 		CefRefPtr<CefDictionaryValue>& extra_info,
 		bool* no_javascript_access)
 	{
-		CEF_REQUIRE_IO_THREAD();
+		CEF_REQUIRE_UI_THREAD();
 		int nBrowserId = browser->GetIdentifier();
 
 		// Return true to cancel the popup window.
@@ -390,7 +401,6 @@ namespace Browser
 			m_MessageRouter = CefMessageRouterBrowserSide::Create(config);
 
 			// Register handlers with the router.
-			ClientRunner::CreateMessageHandlers(m_MessageHandlerSet);
 			MessageHandlerSet::const_iterator it = m_MessageHandlerSet.begin();
 			for (; it != m_MessageHandlerSet.end(); ++it)
 				m_MessageRouter->AddHandler(*(it), false);
@@ -462,10 +472,8 @@ namespace Browser
 
 	void ClientHandler::OnLoadStart(
 		CefRefPtr<CefBrowser> browser,
-		CefRefPtr<CefFrame> frame
-#if CHROME_VERSION_BUILD >= 2743
-		,TransitionType transition_type
-#endif
+		CefRefPtr<CefFrame> frame,
+		TransitionType transition_type
 		)
 	{
 		CEF_REQUIRE_UI_THREAD();
@@ -518,9 +526,7 @@ namespace Browser
 		CefRefPtr<CefBrowser> browser,
 		CefRefPtr<CefFrame> frame,
 		CefRefPtr<CefRequest> request,
-#if CHROME_VERSION_BUILD >= 3359
 		bool user_gesture,
-#endif
 		bool is_redirect)
 	{
 		CEF_REQUIRE_UI_THREAD();

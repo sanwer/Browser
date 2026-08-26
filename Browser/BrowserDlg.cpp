@@ -2,7 +2,6 @@
 #include "BrowserDlg.h"
 #include "MainContext.h"
 #include "BrowserDlgManager.h"
-#include "TempWindow.h"
 #include "BrowserUI.h"
 
 namespace Browser
@@ -124,11 +123,19 @@ namespace Browser
 	}
 
 	void BrowserDlg::OnFinalMessage(HWND hWnd)
-	{
-		WindowImplBase::OnFinalMessage(hWnd);
-		m_bWindowDestroyed = true;
-		NotifyDestroyedIfDone();
+{
+	WindowImplBase::OnFinalMessage(hWnd);
+	m_bWindowDestroyed = true;
+
+	if (!m_bBrowserDestroyed) {
+		if (m_pBrowserUI) {
+			m_pBrowserUI->CloseBrowser(m_nCurBrowserId);
+			return;
+		}
 	}
+
+	NotifyDestroyedIfDone();
+}
 
 	DuiLib::CDuiString BrowserDlg::GetSkinFile()
 	{
@@ -530,7 +537,7 @@ namespace Browser
 		// The new popup is initially parented to a temporary window. The native root
 		// window will be created after the browser is created and the popup window
 		// will be re-parented to it at that time.
-		m_BrowserCtrl->GetPopupConfig(TempWindow::GetWindowHandle(), windowInfo, client, settings);
+		m_BrowserCtrl->GetPopupConfig(NULL, windowInfo, client, settings);
 	}
 
 	void BrowserDlg::NewTab(const CefString& url)

@@ -33,12 +33,6 @@
     <ClCompile Include="ClientRunner.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="ResourceUtil.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="ClientRenderDelegate.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="ClientAppRenderer.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
@@ -54,13 +48,7 @@
     <ClCompile Include="BrowserDlgManager.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="TempWindow.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="BrowserWindow.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="PerfTest.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
@@ -86,12 +74,6 @@
     <ClInclude Include="ClientRunner.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="ResourceUtil.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="ClientRenderDelegate.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="ClientAppRenderer.h">
       <Filter>头文件</Filter>
     </ClInclude>
@@ -110,13 +92,7 @@
     <ClInclude Include="BrowserDlgManager.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="TempWindow.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="BrowserWindow.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="PerfTest.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

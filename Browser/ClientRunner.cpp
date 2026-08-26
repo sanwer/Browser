@@ -8,15 +8,12 @@
 
 #include "include/wrapper/cef_stream_resource_handler.h"
 #include "ClientApp.h"
-#include "ResourceUtil.h"
 #include "ClientRunner.h"
 
 namespace Browser
 {
 	namespace ClientRunner
 	{
-		const char kTestOrigin[] = "http://tests/";
-
 		// Replace all instances of |from| with |to| in |str|.
 		std::string StringReplace(const std::string& str, const std::string& from, const std::string& to)
 		{
@@ -36,11 +33,6 @@ namespace Browser
 
 		// Add a file extension to |url| if none is currently specified.
 		std::string RequestUrlFilter(const std::string& url) {
-			if (url.find(kTestOrigin) != 0U) {
-				// Don't filter anything outside of the test origin.
-				return url;
-			}
-
 			// Identify where the query or fragment component, if any, begins.
 			size_t suffix_pos = url.find('?');
 			if (suffix_pos == std::string::npos)
@@ -136,23 +128,6 @@ namespace Browser
 			}
 		}
 
-		void SetupResourceManager(CefRefPtr<CefResourceManager> resource_manager) {
-			if (!CefCurrentlyOn(TID_IO)) {
-				// Execute on the browser IO thread.
-				CefPostTask(TID_IO, base::BindRepeating(&SetupResourceManager, resource_manager));
-				return;
-			}
-
-			const std::string& test_origin = kTestOrigin;
-
-			// Add the URL filter.
-			resource_manager->SetUrlFilter(base::BindRepeating(&RequestUrlFilter));
-
-			// Add provider for bundled resource files.
-			// Read resources from the binary.
-			resource_manager->AddProvider(CreateBinaryResourceProvider(test_origin), 100, std::string());
-		}
-
 		void Alert(CefRefPtr<CefBrowser> browser, const std::string& message)
 		{
 			// Escape special characters in the message.
@@ -162,54 +137,6 @@ namespace Browser
 			// Execute a JavaScript alert().
 			CefRefPtr<CefFrame> frame = browser->GetMainFrame();
 			frame->ExecuteJavaScript("alert('" + msg + "');", frame->GetURL(), 0);
-		}
-
-		namespace Binding
-		{
-			const char kTestUrl[] = "http://tests/binding";
-			const char kTestMessageName[] = "BindingTest";
-
-			// Handle messages in the browser process.
-			class BindingHandler : public CefMessageRouterBrowserSide::Handler {
-			public:
-				BindingHandler() {}
-
-				// Called due to cefQuery execution in binding.html.
-				bool OnQuery(CefRefPtr<CefBrowser> browser,
-					CefRefPtr<CefFrame> frame,
-					int64_t query_id,
-					const CefString& request,
-					bool persistent,
-					CefRefPtr<CefMessageRouterBrowserSide::Callback> callback) override
-				{
-					// Only handle messages from the test URL.
-					const std::string& url = frame->GetURL();
-					if (url.find(kTestUrl) != 0)
-						return false;
-
-					const std::string& message_name = request;
-					if (message_name.find(kTestMessageName) == 0) {
-						// Reverse the string and return.
-						std::string result = message_name.substr(sizeof(kTestMessageName));
-						std::reverse(result.begin(), result.end());
-						callback->Success(result);
-						return true;
-					}
-
-					return false;
-				}
-			};
-
-			void CreateMessageHandlers(MessageHandlerSet& handlers)
-			{
-				handlers.insert(new BindingHandler());
-			}
-		}
-
-		void CreateMessageHandlers(MessageHandlerSet& handlers)
-		{
-			// Create the binding test handlers.
-			Binding::CreateMessageHandlers(handlers);
 		}
 	}
 }

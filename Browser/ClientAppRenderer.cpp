@@ -1,12 +1,10 @@
 #include "stdafx.h"
 #include "ClientAppRenderer.h"
 #include "include/base/cef_logging.h"
-#include "PerfTest.h"
 
 namespace Browser
 {
 	ClientAppRenderer::ClientAppRenderer() {
-		CreateDelegates(m_delegates);
 	}
 
 	//////////////////////////////////////////////////////////////////////////////////////////
@@ -95,10 +93,5 @@ namespace Browser
 		}
 
 		return handled;
-	}
-
-	void ClientAppRenderer::CreateDelegates(DelegateSet& delegates) {
-		Renderer::CreateDelegates(delegates);
-		PerfTest::CreateDelegates(delegates);
 	}
 }

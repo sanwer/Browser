@@ -28,9 +28,6 @@ LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 // Binary
 //
 
-IDS_LOGO_PNG BINARY "Logo.png"
-IDS_BINDING_HTML BINARY "binding.html"
-
 /////////////////////////////////////////////////////////////////////////////
 //
 // Icon
