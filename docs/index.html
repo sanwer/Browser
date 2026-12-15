@@ -3,111 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Browser(CEF浏览器) - Sanwer</title>
-<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Browser：基于 CEF3 与 Duilib 的 Windows 多标签浏览器，源码与版本记录。">
+<title>Browser · Sanwer</title>
+<link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-	<div class="header">
-		<div class="container">
-			<div class="logo"><a href="http://sanwer.com/">Sanwer</a></div>
-			<div class="navbar">
-				<ul>
-					<li><a href="http://sanwer.com/">Home</a></li>
-					<li class="active"><a href="http://sanwer.com/Browser">Browser</a></li>
-				</ul>
+<header class="site-header">
+	<div class="wrap header-inner">
+		<a class="brand" href="https://sanwer.com/">Sanwer</a>
+		<nav class="site-nav" aria-label="主导航">
+			<ul>
+				<li><a href="../index.html">首页</a></li>
+				<li><a href="index.html" aria-current="page">Browser</a></li>
+				<li><a href="../SMPlayer/">SMPlayer</a></li>
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<main>
+	<div class="wrap">
+		<section class="hero">
+			<h1>Browser</h1>
+			<p class="lede">基于 CEF3 与 Duilib 的 Windows 多标签浏览器，2016 年起持续跟进 CEF / Chromium 版本升级。</p>
+			<div class="actions">
+				<a class="btn primary" href="https://github.com/sanwer/Browser">源码仓库</a>
+				<a class="btn" href="#changelog">版本记录</a>
 			</div>
-		</div>
+		</section>
+
+		<section class="section" id="features">
+			<h2>功能特性</h2>
+			<ul class="features">
+				<li><strong>多标签浏览</strong>：标签页可新建、切换与关闭。</li>
+				<li><strong>文件下载</strong>：页面内触发的下载可直接保存。</li>
+				<li><strong>网页调试</strong>：内置网页调试功能。</li>
+				<li><strong>libcef 多版本支持</strong>：兼容 3.2623 及以上多个版本；另保留 WinXP 分支（CEF 3.2623.1401.gb90a3be）。</li>
+				<li><strong>内核可替换</strong>：外壳支持用 Node(MiniBlink) 替代 CEF 渲染。</li>
+			</ul>
+		</section>
+
+		<section class="section" id="build">
+			<h2>编译与运行</h2>
+			<ol class="steps">
+				<li>获取 Duilib：<a href="https://github.com/sanwer/duilib">github.com/sanwer/duilib</a></li>
+				<li>获取 CEF3：<a href="https://github.com/sanwer/libcef">github.com/sanwer/libcef</a></li>
+				<li>获取 Browser 源码：<a href="https://github.com/sanwer/Browser">github.com/sanwer/Browser</a></li>
+				<li>编译：在仓库根目录执行 <code>Build.cmd</code></li>
+				<li>运行或调试前，确认 <code>Bin</code> 目录下有 <code>libcef.dll</code> 等文件，可从 <a href="https://github.com/sanwer/libcef/releases">libcef 发布页</a> 下载</li>
+			</ol>
+		</section>
+
+		<section class="section" id="changelog">
+			<h2>版本记录</h2>
+			<ul class="timeline">
+				<li>
+					<time datetime="2026-08-26">2026-08-26</time>
+					<p>适配 CEF 145，清理内置示例代码（PerfTest、内置资源显示、JS 与 C++ Binding 示例等）</p>
+				</li>
+				<li>
+					<time datetime="2026-06-12">2026-06-12</time>
+					<p>更新 CEF 至版本 145.0.28+g51162e8+chromium-145.0.7632.160；删除 FlashTools</p>
+				</li>
+				<li>
+					<time datetime="2018-11-08">2018-11-08</time>
+					<p>增加 FlashTools，并改为按需加载；同步更新编译打包脚本</p>
+				</li>
+				<li>
+					<time datetime="2018-10-15">2018-10-15</time>
+					<p>支持 libcef 2623 以上多版本，补充说明文档</p>
+				</li>
+				<li>
+					<time datetime="2018-09-29">2018-09-29</time>
+					<p>libcef 升级至 3.3071.1649</p>
+				</li>
+				<li>
+					<time datetime="2018-06-20">2018-06-20</time>
+					<p>维护 WinXP 分支（CEF 3.2623.1401.gb90a3be）；修复窗口尺寸变化显示异常与标签切换黑块</p>
+				</li>
+				<li>
+					<time datetime="2018-05-26">2018-05-26</time>
+					<p>入口函数支持传入 URL，网页主窗口创建增加 WS_CLIPSIBLINGS / WS_CLIPCHILDREN</p>
+				</li>
+				<li>
+					<time datetime="2018-05-16">2018-05-16</time>
+					<p>增加 PerfTest 示例，默认打包 CEF 核心包</p>
+				</li>
+				<li>
+					<time datetime="2018-05-05">2018-05-05</time>
+					<p>参考 CEF 增加 JS 与 C++ 交互用例 Binding，整理代码并修复空 URL、弹出对话框等问题</p>
+				</li>
+				<li>
+					<time datetime="2018-04-28">2018-04-28</time>
+					<p>支持打开内置资源，增加内置资源显示示例</p>
+				</li>
+				<li>
+					<time datetime="2018-04-19">2018-04-19</time>
+					<p>增加网页调试功能（ShowDevTools 菜单）</p>
+				</li>
+				<li>
+					<time datetime="2017-11-23">2017-11-23</time>
+					<p>使用系统 Flash</p>
+				</li>
+				<li>
+					<time datetime="2017-11-16">2017-11-16</time>
+					<p>支持多标签浏览：标签栏显示与选中态，关闭最后一个标签页时加载空白页</p>
+				</li>
+				<li>
+					<time datetime="2017-11-10">2017-11-10</time>
+					<p>更新界面配色与标题栏显示；Release 版不输出日志，Debug 每次重新打包 Skin.zip</p>
+				</li>
+				<li>
+					<time datetime="2017-10-25">2017-10-25</time>
+					<p>支持下载文件</p>
+				</li>
+				<li>
+					<time datetime="2017-10-10">2017-10-10</time>
+					<p>支持使用 Node(MiniBlink) 替换 CEF，编译脚本可分别构建两种内核</p>
+				</li>
+				<li>
+					<time datetime="2017-09-30">2017-09-30</time>
+					<p>更新 CEF 至版本 3.2623.1401.gb90a3be，更新 cef_binary 地址与解压命令</p>
+				</li>
+				<li>
+					<time datetime="2017-09-27">2017-09-27</time>
+					<p>支持弹出新窗口与 PPAPI Flash，调整默认窗口大小</p>
+				</li>
+				<li>
+					<time datetime="2017-02-28">2017-02-28</time>
+					<p>回滚 CEF 版本以支持 Windows XP</p>
+				</li>
+				<li>
+					<time datetime="2016-08-05">2016-08-05</time>
+					<p>提交基于 CEF 3.2556.1368.g535c4fb 建立的项目</p>
+				</li>
+			</ul>
+		</section>
 	</div>
-	<div class="container">
-		<h2 class="category-title">Browser 历史记录</h2>
-		<div class="post-item">
-			<div class="article-title"><strong>2026-06-03</strong></div>
-		</div>
-		更新CEF至版本145.0.28+g51162e8+chromium-145.0.7632.160
-		<br />
-		删除 FlashTools
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2018-11-08</strong></div>
-		</div>
-		增加 FlashTools
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2018-10-15</strong></div>
-		</div>
-		libcef 2623 以上多版本支持
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2018-09-29</strong></div>
-		</div>
-		libcef upgrade to 3.3071.1649
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2018-06-20</strong></div>
-		</div>
-		创建WinXP分支(CEF3.2623.1401.gb90a3be)
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2018-05-16</strong></div>
-		</div>
-		增加PerfTest示例
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2018-05-05</strong></div>
-		</div>
-		参考CEF增加JS与C++交互用例Binding
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2018-04-28</strong></div>
-		</div>
-		增加内置资源显示示例
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2018-04-19</strong></div>
-		</div>
-		增加网页调试功能
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2017-11-23</strong></div>
-		</div>
-		使用系统Flash
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2017-11-16</strong></div>
-		</div>
-		支持多标签浏览
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2017-11-10</strong></div>
-		</div>
-		Release版不输出日志
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2017-10-25</strong></div>
-		</div>
-		支持下载文件
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2017-10-10</strong></div>
-		</div>
-		支持使用Node(MiniBlink)替换CEF
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2017-09-30</strong></div>
-		</div>
-	 	更新CEF至版本3.2623.1401.gb90a3be
-		<br /><br />
-		<div class="post-item">
-			<div class="article-title"><strong>2016-08-05</strong></div>
-		</div>
-	 	提交基于CEF 3.2556.1368.g535c4fb建立的项目
-		<br /><br />
+</main>
+
+<footer class="site-footer">
+	<div class="wrap footer-inner">
+		<span>© 2016–2026 Sanwer</span>
+		<span>Hosted by <a href="https://github.com/">GitHub</a></span>
 	</div>
-	<div class="footer">
-		<div class="container">
-			<small class="block">Copyright &copy; 2016-2026 Sanwer. All rights reserved.</small>
-			<small>Proudly hosted by <a href="https://github.com/">GitHub</a></small>
-		</div>
-	</div>
+</footer>
 </body>
 </html>
